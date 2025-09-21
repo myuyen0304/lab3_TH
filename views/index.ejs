@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Quản Lý Sản Phẩm</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header', { user: user }) %>
+    
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1><%= title %></h1>
+                <p>Chào mừng bạn đến với hệ thống quản lý sản phẩm và nhà cung cấp</p>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <form class="search-form" method="GET" action="/">
+                    <div class="form-group">
+                        <label for="search">Tìm kiếm sản phẩm:</label>
+                        <input type="text" id="search" name="search" value="<%= search %>" placeholder="Nhập tên sản phẩm...">
+                    </div>
+                    <div class="form-group">
+                        <label for="supplier">Lọc theo nhà cung cấp:</label>
+                        <select id="supplier" name="supplier">
+                            <option value="">Tất cả nhà cung cấp</option>
+                            <% suppliers.forEach(function(supplier) { %>
+                                <option value="<%= supplier._id %>" <%= selectedSupplier === supplier._id.toString() ? 'selected' : '' %>>
+                                    <%= supplier.name %>
+                                </option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tìm Kiếm</button>
+                </form>
+            </div>
+
+            <!-- Products Display -->
+            <% if (products.length > 0) { %>
+                <div class="products-grid">
+                    <% products.forEach(function(product) { %>
+                        <div class="product-card">
+                            <div class="product-name"><%= product.name %></div>
+                            <div class="product-price"><%= product.price.toLocaleString('vi-VN') %> VNĐ</div>
+                            <div class="product-info">Số lượng: <%= product.quantity %></div>
+                            <div class="product-info">Nhà cung cấp: <%= product.supplier.name %></div>
+                            <div class="product-info">Địa chỉ: <%= product.supplier.address %></div>
+                            <div class="product-info">SĐT: <%= product.supplier.phone %></div>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <div class="alert alert-info">
+                    <p>Không tìm thấy sản phẩm nào.</p>
+                </div>
+            <% } %>
+        </div>
+    </main>
+    
+    <%- include('partials/footer') %>
+</body>
+</html>

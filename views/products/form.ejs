@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Quản Lý Sản Phẩm</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header', { user: user }) %>
+    
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1><%= title %></h1>
+                <a href="/products" class="btn btn-primary">Quay Lại Danh Sách</a>
+            </div>
+
+            <div class="form-container">
+                <% if (error) { %>
+                    <div class="alert alert-error">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <form method="POST" action="<%= product ? '/products/' + product._id : '/products' %>">
+                    <div class="form-group">
+                        <label for="name">Tên sản phẩm:</label>
+                        <input type="text" id="name" name="name" value="<%= product ? product.name : '' %>" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="price">Giá (VNĐ):</label>
+                            <input type="number" id="price" name="price" min="0" step="1000" 
+                                   value="<%= product ? product.price : '' %>" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">Số lượng:</label>
+                            <input type="number" id="quantity" name="quantity" min="0" 
+                                   value="<%= product ? product.quantity : '' %>" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supplier">Nhà cung cấp:</label>
+                        <select id="supplier" name="supplier" required>
+                            <option value="">Chọn nhà cung cấp</option>
+                            <% suppliers.forEach(function(supplier) { %>
+                                <option value="<%= supplier._id %>" 
+                                        <%= product && product.supplier._id.toString() === supplier._id.toString() ? 'selected' : '' %>>
+                                    <%= supplier.name %>
+                                </option>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-success">
+                            <%= product ? 'Cập Nhật Sản Phẩm' : 'Thêm Sản Phẩm' %>
+                        </button>
+                        <a href="/products" class="btn btn-primary">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <%- include('../partials/footer') %>
+</body>
+</html>

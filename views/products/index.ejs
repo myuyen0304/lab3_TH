@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Quản Lý Sản Phẩm</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header', { user: user }) %>
+    
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1><%= title %></h1>
+                <a href="/products/create" class="btn btn-success">Thêm Sản Phẩm Mới</a>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <form class="search-form" method="GET" action="/products">
+                    <div class="form-group">
+                        <label for="search">Tìm kiếm sản phẩm:</label>
+                        <input type="text" id="search" name="search" value="<%= search %>" placeholder="Nhập tên sản phẩm...">
+                    </div>
+                    <div class="form-group">
+                        <label for="supplier">Lọc theo nhà cung cấp:</label>
+                        <select id="supplier" name="supplier">
+                            <option value="">Tất cả nhà cung cấp</option>
+                            <% suppliers.forEach(function(supplier) { %>
+                                <option value="<%= supplier._id %>" <%= selectedSupplier === supplier._id.toString() ? 'selected' : '' %>>
+                                    <%= supplier.name %>
+                                </option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tìm Kiếm</button>
+                </form>
+            </div>
+
+            <!-- Products Table -->
+            <% if (products.length > 0) { %>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tên Sản Phẩm</th>
+                                <th>Giá</th>
+                                <th>Số Lượng</th>
+                                <th>Nhà Cung Cấp</th>
+                                <th>Ngày Tạo</th>
+                                <th>Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% products.forEach(function(product) { %>
+                                <tr>
+                                    <td><%= product.name %></td>
+                                    <td><%= product.price.toLocaleString('vi-VN') %> VNĐ</td>
+                                    <td><%= product.quantity %></td>
+                                    <td><%= product.supplier.name %></td>
+                                    <td><%= new Date(product.createdAt).toLocaleDateString('vi-VN') %></td>
+                                    <td>
+                                        <a href="/products/<%= product._id %>/edit" class="btn btn-warning btn-sm">Sửa</a>
+                                        <form action="/products/<%= product._id %>/delete" method="POST" style="display: inline;" 
+                                              onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')">
+                                            <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <div class="alert alert-info">
+                    <p>Không tìm thấy sản phẩm nào.</p>
+                </div>
+            <% } %>
+        </div>
+    </main>
+    
+    <%- include('../partials/footer') %>
+</body>
+</html>

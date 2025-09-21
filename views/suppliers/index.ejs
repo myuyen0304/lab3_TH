@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> - Quản Lý Sản Phẩm</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include('../partials/header', { user: user }) %>
+
+    <main>
+      <div class="container">
+        <div class="page-header">
+          <h1><%= title %></h1>
+          <a href="/suppliers/create" class="btn btn-success"
+            >Thêm Nhà Cung Cấp Mới</a
+          >
+        </div>
+
+        <!-- Suppliers Table -->
+        <% if (suppliers.length > 0) { %>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Tên Nhà Cung Cấp</th>
+                <th>Địa Chỉ</th>
+                <th>Số Điện Thoại</th>
+                <th>Ngày Tạo</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% suppliers.forEach(function(supplier) { %>
+              <tr>
+                <td><%= supplier.name %></td>
+                <td><%= supplier.address %></td>
+                <td><%= supplier.phone %></td>
+                <td>
+                  <%= new Date(supplier.createdAt).toLocaleDateString('vi-VN')
+                  %>
+                </td>
+                <td>
+                  <a
+                    href="/suppliers/<%= supplier._id %>/edit"
+                    class="btn btn-warning btn-sm"
+                    >Sửa</a
+                  >
+                  <form
+                    action="/suppliers/<%= supplier._id %>/delete"
+                    method="POST"
+                    style="display: inline"
+                    onsubmit="return confirm('Bạn có chắc chắn muốn xóa nhà cung cấp này?')"
+                  >
+                    <button type="submit" class="btn btn-danger btn-sm">
+                      Xóa
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <% } else { %>
+        <div class="alert alert-info">
+          <p>
+            Chưa có nhà cung cấp nào.
+            <a href="/suppliers/create">Thêm nhà cung cấp mới</a>
+          </p>
+        </div>
+        <% } %>
+      </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+  </body>
+</html>

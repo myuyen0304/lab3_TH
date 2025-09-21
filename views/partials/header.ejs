@@ -1,0 +1,35 @@
+<header>
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <h1>
+          <a href="/" style="color: white; text-decoration: none"
+            >Quản Lý Sản Phẩm</a
+          >
+        </h1>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="/">Trang Chủ</a></li>
+          <% if (user && user.userId) { %>
+          <li><a href="/products">Quản Lý Sản Phẩm</a></li>
+          <li><a href="/suppliers">Quản Lý Nhà Cung Cấp</a></li>
+          <% } %>
+        </ul>
+      </nav>
+
+      <div class="user-info">
+        <% if (user && user.userId) { %>
+        <span>Xin chào, <%= user.username %></span>
+        <form action="/auth/logout" method="POST" style="display: inline">
+          <button type="submit" class="btn btn-danger btn-sm">Đăng Xuất</button>
+        </form>
+        <% } else { %>
+        <a href="/auth/login" class="btn btn-primary btn-sm">Đăng Nhập</a>
+        <a href="/auth/register" class="btn btn-success btn-sm">Đăng Ký</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</header>
